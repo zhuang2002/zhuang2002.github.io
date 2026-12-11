@@ -999,6 +999,41 @@
         </article>
 
         <article class="adoption-card">
+          <h3>PlayRender: Streaming Neural Rendering for Interactive Worlds</h3>
+          <p>PlayRender follows <strong>Self Gradient Forcing's rollout–replay recipe</strong> in Stage 2 to distill its four-step streaming renderer. The game engine determines the scene dynamics, and PlayRender turns its untextured 3D proxy renders into video.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2611.38025#S3.SS3.SSS0.Px3.p1.2" target="_blank" rel="noopener">Paper ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>Synchro: Learning a Unified Video World Model with View-Time Autoregression</h3>
+          <p>Synchro uses <strong>Self Gradient Forcing in its final distillation stage</strong> to train a world model that generates synchronized views in real time. The DMD loss backpropagates through K/V writes for a selected subset of historical frames.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.04228#S2.SS4.SSS0.Px4" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://synchro-world-model.github.io/" target="_blank" rel="noopener">Project ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>MotionCast: Motion Forecasting for Dynamic Memory in Real-Time World Models</h3>
+          <p>MotionCast uses <strong>Self Gradient Forcing with DMD</strong> to distill its memory-conditioned RGB generator to four denoising steps. For interactive generation, it forecasts object trajectories and uses them to retrieve and align past appearances.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.03795#S3.SS6" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://bestzzhang.github.io/MotionCast/" target="_blank" rel="noopener">Project ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>Taomate-F1: Trajectory-Aware Streaming Audio-Visual Generation from First and Last Frames</h3>
+          <p>Taomate-F1 uses <strong>Self Gradient Forcing to train historical K/V writes</strong> while keeping generated history latents fixed. It streams synchronized audio and video from first and last frames, text, and a duration, supporting controlled transitions for digital humans and live storytelling.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2611.38003#S3.SS2" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://gatswei.github.io/Taomate-F1-Demo/" target="_blank" rel="noopener">Project ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
           <h3>SparkStreamer: A Unified Acceleration Framework for Streaming Audio-Visual Generation</h3>
           <p>SparkStreamer uses <strong>Self Gradient Forcing with DMD2</strong> in Stage 5 to backpropagate through history K/V on self-generated audio-visual rollouts. Stage 6 switches to <strong>SGF+</strong>, separating the LoRA and RoLA adapters for cache writing and denoising.</p>
           <div class="adoption-links">
