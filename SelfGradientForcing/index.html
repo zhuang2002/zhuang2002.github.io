@@ -1259,6 +1259,13 @@
 
     /* ===== Datasets ===== */
     // Frame-wise: paired SF vs SGF, rendered as 2-way lock-step grids in a carousel.
+    // Keep the original 240s demos in Git, but out of the Pages artifact (see _config.yml).
+    const longVideoBase = 'https://raw.githubusercontent.com/zhuang2002/zhuang2002.github.io/b7c8444a108c7c64d0c76088b78f0edd95c28917/SelfGradientForcing/';
+
+    function videoUrl(src){
+      return /^\.\/page\/[^/]+\/240s\//.test(src) ? new URL(src, longVideoBase).href : encodeURI(src);
+    }
+
     // Files at the section root are 60s; files under /240s/ are 240s.
     const DATASETS = {
       // ---------- Frame-wise 240s ----------
@@ -1342,7 +1349,7 @@
           cell.appendChild(ph);
         } else {
           const v = document.createElement('video');
-          v.src = encodeURI(src);
+          v.src = videoUrl(src);
           v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
           v.controls = controls;
           videos.push(v);
@@ -1424,7 +1431,7 @@
           missing.push(label);
         } else {
           const v = document.createElement('video');
-          v.src = encodeURI(src);
+          v.src = videoUrl(src);
           v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
           v.controls = controls;
           videos.push(v);

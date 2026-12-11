@@ -169,6 +169,12 @@ exclude:
   - log
   - node_modules
   - package.json
+  # These full-quality demos are served directly from the repo by the SGF page.
+  - SelfGradientForcing/page/chunk_ar/240s
+  - SelfGradientForcing/page/chunk_cd/240s
+  - SelfGradientForcing/page/frame_ar/240s
+  - SelfGradientForcing/page/frame_cd/240s
+  - SelfGradientForcing/page/frame_ode/240s
   - tmp
   - vendor
 keep_files:
