@@ -1009,10 +1009,61 @@
         </article>
 
         <article class="adoption-card">
+          <h3>MoRA-World: A World Robots Can Practice In</h3>
+          <p>MoRA-World combines <strong>Self Gradient Forcing with DMD</strong> to train a four-step world model for robot manipulation. During replay, losses on later chunks train how the model stores earlier observations for real-time VR teleoperation and multi-view simulation.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.40964#S4.SS6.p6.1" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://morphi-ai.github.io/world-engine/" target="_blank" rel="noopener">Project ↗</a>
+            <a href="https://github.com/morphi-ai/MoRA-World" target="_blank" rel="noopener">Code ↗</a>
+            <a href="https://huggingface.co/morphi-data/MoRA-World" target="_blank" rel="noopener">Model ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>CodecMem: Fast and Adaptive Visual Memory for Video and World Models</h3>
+          <p>The CodecMem team at NVIDIA, Stanford and UIUC uses <strong>Self Gradient Forcing to distill its MiniMax-H3 generator to four steps</strong>. The student selects regions from its own decoded frames, and later losses train what each chunk writes to visual memory.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.04174#S2.SS3.SSS0.Px1" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://research.nvidia.com/labs/amri/projects/codecmem/" target="_blank" rel="noopener">Project ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>SolarWM-Lite: Less Is More for Interactive World Models</h3>
+          <p>SolarWM-Lite extends <strong>Self Gradient Forcing to camera-controlled video with stereo audio</strong>. In Stage 2, the four-step student replays ten self-generated audio-video chunks in parallel so that later losses can supervise earlier K/V writes.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.39765#S3.SS3.p4.1" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://junchao-cs.github.io/SolarWM-Web/" target="_blank" rel="noopener">Project ↗</a>
+            <a href="https://github.com/Junchao-cs/SolarWM/blob/93c58e97d3aaffaaa5b84e34c0a6276a8c731fac/solar/backends/minimax_h3/stage2_audio.py#L1-L5" target="_blank" rel="noopener">Code ↗</a>
+            <a href="https://huggingface.co/junchaoh-cs/SolarWM-Lite-H3-33B/tree/main/SolarWM-Lite-h3-33B-sgf-stage2-158f" target="_blank" rel="noopener">Model ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>Plan2Stream: Real-Time Long Audio-Video Generation with Continuous Planning</h3>
+          <p>Plan2Stream follows <strong>RAVEN and Self Gradient Forcing</strong> to jointly distill its planner and synthesizer for real-time audio-video generation. It recomputes history K/V with gradients so that later chunks can supervise how the model encodes earlier ones.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.12018#S4.SS2.p5.1" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://lin-zhao-resolve.github.io/Plan2Stream/" target="_blank" rel="noopener">Project ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
           <h3>PlayRender: Streaming Neural Rendering for Interactive Worlds</h3>
           <p>PlayRender follows <strong>Self Gradient Forcing's rollout–replay recipe</strong> in Stage 2 to distill its four-step streaming renderer. The game engine determines the scene dynamics, and PlayRender turns its untextured 3D proxy renders into video.</p>
           <div class="adoption-links">
             <a href="https://arxiv.org/html/2611.38025#S3.SS3.SSS0.Px3.p1.2" target="_blank" rel="noopener">Paper ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
+          <h3>SolarRenderer: Few-Step Generative Reference Rendering</h3>
+          <p>SolarRenderer uses <strong>Self Gradient Forcing to train the acceleration LoRA for its four-step causal renderer</strong>. It replays self-generated blocks in one teacher-forced pass so later losses can train how earlier blocks provide context for streaming video.</p>
+          <div class="adoption-links">
+            <a href="https://arxiv.org/html/2610.28630#S3.SS4" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://enderfga.cn/SolarRenderer" target="_blank" rel="noopener">Project ↗</a>
+            <a href="https://github.com/Enderfga/SolarRenderer/blob/fa8e6f18695552c9d9a999996b7d44db2cf11d69/src/solarwm/backends/minimax_h3/omni_dmd_runtime.py#L397-L429" target="_blank" rel="noopener">Code ↗</a>
+            <a href="https://huggingface.co/Enderfga/SolarRenderer" target="_blank" rel="noopener">Model ↗</a>
           </div>
         </article>
 
@@ -1131,6 +1182,16 @@
           </div>
         </article>
         <article class="adoption-card">
+          <h3>CARVE: Proxy-Guided Causal Diffusion Rendering with Coding Agents</h3>
+          <p>CARVE turns depth maps, segmentation masks or 3D proxy renders into video guided by a reference image. Its <strong>Stage 2 causal distillation uses Self Gradient Forcing</strong> to replay the student’s own rollouts and train it on the history it generates.</p>
+          <div class="adoption-links">
+            <a href="https://github.com/yifliu3/CARVE" target="_blank" rel="noopener">Code ↗</a>
+            <a href="https://github.com/yifliu3/CARVE/blob/b104d46c30d7f7b5dfd84a22010161c95ae89efc/src/carve/core.py#L242-L258" target="_blank" rel="noopener">Training ↗</a>
+            <a href="https://github.com/yifliu3/CARVE/blob/b104d46c30d7f7b5dfd84a22010161c95ae89efc/docs/VALIDATION.md#L100-L130" target="_blank" rel="noopener">Training record ↗</a>
+          </div>
+        </article>
+
+        <article class="adoption-card">
           <h3>XPACE: Joint World and Action Modeling from Heterogeneous Experience</h3>
           <p>XPACE uses <strong>chunk-wise Self Gradient Forcing</strong> in Stage III-sim to adapt its simulator to self-generated visual context before synthesizing recovery trajectories for policy improvement.</p>
           <div class="adoption-links">
@@ -1145,7 +1206,7 @@
           </p>
           <div class="adoption-links">
             <a href="https://arxiv.org/abs/2609.02886" target="_blank" rel="noopener">Paper ↗</a>
-            <a href="https://junchao-cs.github.io/SolarWM-Web/" target="_blank" rel="noopener">Project ↗</a>
+            <a href="https://junchao-cs.github.io/SolarWM-Web/v1/index.html" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener">Code ↗</a>
           </div>
         </article>
@@ -1158,6 +1219,7 @@
           </p>
           <div class="adoption-links">
             <a href="https://arxiv.org/abs/2608.23189" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2608.23383#S5.SS2" target="_blank" rel="noopener">Echo 1.5 report ↗</a>
             <a href="https://echo-team-joy-future-academy-jd.github.io/Echo-1.5-Page/" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/jd-opensource/JoyAI-Echo" target="_blank" rel="noopener">Code ↗</a>
           </div>
