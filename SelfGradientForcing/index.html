@@ -1000,8 +1000,9 @@
 
         <article class="adoption-card">
           <h3>SenseNova-Realita: Real-Time Streaming Audio-Video Generation for Interactive Digital Humans</h3>
-          <p><strong>SenseTime</strong> uses <strong>Self Gradient Forcing for four-step distillation</strong> in SenseNova-Realita, a model that generates synchronized audio and video in real time for interactive digital humans.</p>
+          <p><strong>SenseTime</strong> identifies <strong>Self Gradient Forcing for four-step distillation</strong> in its training diagram for SenseNova-Realita. The model streams synchronized audio and video for interactive digital humans.</p>
           <div class="adoption-links">
+            <a href="https://www.sensenova.ai/realita/assets/method-teaser.svg?v=2" target="_blank" rel="noopener">Method figure ↗</a>
             <a href="https://www.sensenova.ai/realita/#method-details" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/OpenSenseNova/SenseNova-Realita" target="_blank" rel="noopener">Code ↗</a>
             <a href="https://huggingface.co/sensenova/SenseNova-Realita-V1.0" target="_blank" rel="noopener">Model ↗</a>
@@ -1029,41 +1030,10 @@
         </article>
 
         <article class="adoption-card">
-          <h3>SolarWM-Lite: Less Is More for Interactive World Models</h3>
-          <p>SolarWM-Lite extends <strong>Self Gradient Forcing to camera-controlled video with stereo audio</strong>. In Stage 2, the four-step student replays ten self-generated audio-video chunks in parallel so that later losses can supervise earlier K/V writes.</p>
-          <div class="adoption-links">
-            <a href="https://arxiv.org/html/2612.39765#S3.SS3.p4.1" target="_blank" rel="noopener">Paper ↗</a>
-            <a href="https://junchao-cs.github.io/SolarWM-Web/" target="_blank" rel="noopener">Project ↗</a>
-            <a href="https://github.com/Junchao-cs/SolarWM/blob/93c58e97d3aaffaaa5b84e34c0a6276a8c731fac/solar/backends/minimax_h3/stage2_audio.py#L1-L5" target="_blank" rel="noopener">Code ↗</a>
-            <a href="https://huggingface.co/junchaoh-cs/SolarWM-Lite-H3-33B/tree/main/SolarWM-Lite-h3-33B-sgf-stage2-158f" target="_blank" rel="noopener">Model ↗</a>
-          </div>
-        </article>
-
-        <article class="adoption-card">
-          <h3>Plan2Stream: Real-Time Long Audio-Video Generation with Continuous Planning</h3>
-          <p>Plan2Stream follows <strong>RAVEN and Self Gradient Forcing</strong> to jointly distill its planner and synthesizer for real-time audio-video generation. It recomputes history K/V with gradients so that later chunks can supervise how the model encodes earlier ones.</p>
-          <div class="adoption-links">
-            <a href="https://arxiv.org/html/2612.12018#S4.SS2.p5.1" target="_blank" rel="noopener">Paper ↗</a>
-            <a href="https://lin-zhao-resolve.github.io/Plan2Stream/" target="_blank" rel="noopener">Project ↗</a>
-          </div>
-        </article>
-
-        <article class="adoption-card">
           <h3>PlayRender: Streaming Neural Rendering for Interactive Worlds</h3>
           <p>PlayRender follows <strong>Self Gradient Forcing's rollout–replay recipe</strong> in Stage 2 to distill its four-step streaming renderer. The game engine determines the scene dynamics, and PlayRender turns its untextured 3D proxy renders into video.</p>
           <div class="adoption-links">
             <a href="https://arxiv.org/html/2611.38025#S3.SS3.SSS0.Px3.p1.2" target="_blank" rel="noopener">Paper ↗</a>
-          </div>
-        </article>
-
-        <article class="adoption-card">
-          <h3>SolarRenderer: Few-Step Generative Reference Rendering</h3>
-          <p>SolarRenderer uses <strong>Self Gradient Forcing to train the acceleration LoRA for its four-step causal renderer</strong>. It replays self-generated blocks in one teacher-forced pass so later losses can train how earlier blocks provide context for streaming video.</p>
-          <div class="adoption-links">
-            <a href="https://arxiv.org/html/2610.28630#S3.SS4" target="_blank" rel="noopener">Paper ↗</a>
-            <a href="https://enderfga.cn/SolarRenderer" target="_blank" rel="noopener">Project ↗</a>
-            <a href="https://github.com/Enderfga/SolarRenderer/blob/fa8e6f18695552c9d9a999996b7d44db2cf11d69/src/solarwm/backends/minimax_h3/omni_dmd_runtime.py#L397-L429" target="_blank" rel="noopener">Code ↗</a>
-            <a href="https://huggingface.co/Enderfga/SolarRenderer" target="_blank" rel="noopener">Model ↗</a>
           </div>
         </article>
 
@@ -1123,7 +1093,8 @@
           <h3>AgentGarten: Code Worlds for Evolving Agents</h3>
           <p>AgentGarten adapts <strong>Self Gradient Forcing's two-pass rollout–replay design</strong> in Adversarial Forcing to distill its real-time neural renderer. Its blockwise SDPA replay matches the rollout's execution while allowing later losses to backpropagate through history K/V.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/html/2610.12374v2#S3.SS4.SSS2" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2610.12374v2#S1.p4.1" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2610.12374v2#S3.SS4.SSS2" target="_blank" rel="noopener">Exact replay ↗</a>
             <a href="https://mirros-lab.github.io/agent-garten/" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/MirroS-Lab/AgentGarten" target="_blank" rel="noopener">Code ↗</a>
           </div>
@@ -1132,7 +1103,7 @@
           <h3>Zing-1.0: A Playable World System Built on Controllable Rendering</h3>
           <p>Zing-1.0 uses <strong>Self Gradient Forcing's two-pass rollout–replay procedure</strong> during few-step distillation, recomputing history K/V in a packed causal replay so DMD gradients supervise cache writing for its controllable renderer.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2611.27336" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/pdf/2611.27336v2#page=15" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://zing.loopit.me/" target="_blank" rel="noopener">Project ↗</a>
           </div>
         </article>
@@ -1140,7 +1111,7 @@
           <h3>GameWM: Toward Next-Generation Video Games with Interaction-Centric World Models</h3>
           <p>GameWM uses <strong>Self Gradient Forcing</strong> during DMD distillation to propagate gradients through the KV cache on self-generated rollouts, training four-step causal students for proxy-conditioned, interaction-centric video generation.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2611.19247" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2611.19247#S7.SS1.SSS0.Px3.p1.2" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://game-world-model.github.io/" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/hebing-sjtu/GameWM" target="_blank" rel="noopener">Code ↗</a>
             <a href="https://huggingface.co/binghe-sjtu/GameWM" target="_blank" rel="noopener">Model ↗</a>
@@ -1150,7 +1121,7 @@
           <h3>TaoMate-R1: Temporal Role Specialization for Streaming Multi-Reference Video Generation</h3>
           <p>TaoMate-R1 uses <strong>Self Gradient Forcing</strong> to jointly train separate scene-establishment and continuation LoRA adapters through the histories they construct, with each adapter performing both denoising and context writing for streaming multi-reference video generation.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2611.14307" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2611.14307#S3.SS4.SSS0.Px1.p1.1" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://github.com/TaoLiveAIGC/TaoMate-H3" target="_blank" rel="noopener">Code ↗</a>
             <a href="https://huggingface.co/TaoLiveAIGC/TaoMate-R1" target="_blank" rel="noopener">Model ↗</a>
           </div>
@@ -1159,6 +1130,7 @@
           <h3>EdenLive: Real-Time Generative Rendering from Any Visual Reference</h3>
           <p>EdenLive follows <strong>Self Gradient Forcing's rollout–replay formulation</strong> for few-step distillation, replaying detached autoregressive rollouts in a differentiable teacher-forcing pass to train its streaming generative renderer.</p>
           <div class="adoption-links">
+            <a href="https://arxiv.org/html/2612.11880#S4.SS3.SSS2.Px2.p1.1" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://assets.vast-eden.ai/assets/edenlive/EdenLive-tech-report.pdf#page=11" target="_blank" rel="noopener">Technical Report ↗</a>
             <a href="https://vast-eden.ai/?p=edenlive" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/VAST-AI-Research/EdenLive" target="_blank" rel="noopener">Code ↗</a>
@@ -1168,44 +1140,33 @@
           <h3>EditWorld: Precise Editing and Flexible Referencing for Interactable Worlds</h3>
           <p>EditWorld uses <strong>Self Gradient Forcing</strong> to improve the generation quality of its few-step autoregressive world model.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2609.34470" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2609.34470#S3.SS2.SSS2.p4.1" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://github.com/leoisufa/EditWorld" target="_blank" rel="noopener">Code ↗</a>
           </div>
         </article>
         <article class="adoption-card">
           <h3>Zing-0.5: Toward Playable Worlds with Real-Time Joint Action and Text Control</h3>
-          <p>Zing-0.5 uses <strong>Self Gradient Forcing</strong>.</p>
+          <p>Zing-0.5 adapts <strong>Self Gradient Forcing’s two-pass training procedure</strong> for its playable world model. It generates each rollout separately, then packs the samples together for scoring and differentiable replay.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2609.17909" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2609.17909#S3.SS3.SSS4.Px1.p2.1" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://zing.loopit.me/" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/seedleap/zing-world-model" target="_blank" rel="noopener">Code ↗</a>
           </div>
         </article>
         <article class="adoption-card">
-          <h3>CARVE: Proxy-Guided Causal Diffusion Rendering with Coding Agents</h3>
-          <p>CARVE turns depth maps, segmentation masks or 3D proxy renders into video guided by a reference image. Its <strong>Stage 2 causal distillation uses Self Gradient Forcing</strong> to replay the student’s own rollouts and train it on the history it generates.</p>
-          <div class="adoption-links">
-            <a href="https://github.com/yifliu3/CARVE" target="_blank" rel="noopener">Code ↗</a>
-            <a href="https://github.com/yifliu3/CARVE/blob/b104d46c30d7f7b5dfd84a22010161c95ae89efc/src/carve/core.py#L242-L258" target="_blank" rel="noopener">Training ↗</a>
-            <a href="https://github.com/yifliu3/CARVE/blob/b104d46c30d7f7b5dfd84a22010161c95ae89efc/docs/VALIDATION.md#L100-L130" target="_blank" rel="noopener">Training record ↗</a>
-          </div>
-        </article>
-
-        <article class="adoption-card">
           <h3>XPACE: Joint World and Action Modeling from Heterogeneous Experience</h3>
           <p>XPACE uses <strong>chunk-wise Self Gradient Forcing</strong> in Stage III-sim to adapt its simulator to self-generated visual context before synthesizing recovery trajectories for policy improvement.</p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2609.17372" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2609.17372#S3.SS4.SSS1" target="_blank" rel="noopener">Paper ↗</a>
           </div>
         </article>
         <article class="adoption-card">
           <h3>SolarWM: Open Data and Scalable Training for Long-Horizon Video World Models</h3>
           <p>
-            SolarWM uses SGF in Stage&nbsp;2: <strong>DMD via Self-Gradient Forcing</strong> trains
-            the causal student on its own autoregressive rollouts.
+            SolarWM uses <strong>Self Gradient Forcing during DMD</strong> to train its causal world model. The student replays its own rollouts so gradients can reach the keys and values it writes to the history cache.
           </p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2609.02886" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2609.02886#S4.SS3" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://junchao-cs.github.io/SolarWM-Web/v1/index.html" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/Junchao-cs/SolarWM" target="_blank" rel="noopener">Code ↗</a>
           </div>
@@ -1218,7 +1179,7 @@
             few-step generator.
           </p>
           <div class="adoption-links">
-            <a href="https://arxiv.org/abs/2608.23189" target="_blank" rel="noopener">Paper ↗</a>
+            <a href="https://arxiv.org/html/2608.23189#S4.SS4.SSS2" target="_blank" rel="noopener">Paper ↗</a>
             <a href="https://arxiv.org/html/2608.23383#S5.SS2" target="_blank" rel="noopener">Echo 1.5 report ↗</a>
             <a href="https://echo-team-joy-future-academy-jd.github.io/Echo-1.5-Page/" target="_blank" rel="noopener">Project ↗</a>
             <a href="https://github.com/jd-opensource/JoyAI-Echo" target="_blank" rel="noopener">Code ↗</a>
